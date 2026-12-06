@@ -1,35 +1,28 @@
-FROM python:3.13-slim-bookworm AS builder
+FROM python:3.14-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_ROOT_USER_ACTION=ignore
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        gcc \
-        libpq-dev \
-        libsodium-dev \
-        libjpeg62-turbo-dev \
-        zlib1g-dev \
-    && rm -rf /var/lib/apt/lists/*
-
+# Dependencies first: this layer is reused until pyproject.toml changes
 COPY pyproject.toml .
-RUN pip install --no-cache-dir --prefix=/install .
+RUN pip install . && rm -rf build *.egg-info
 
+COPY main.py .
+COPY cogs/ cogs/
+COPY core/ core/
+COPY database/ database/
+COPY images/ images/
+COPY llm/ llm/
+COPY models/ models/
+COPY utils/ utils/
+COPY views/ views/
 
-FROM python:3.13-slim-bookworm
+RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
+USER app
 
-WORKDIR /app
-
-ENV PYTHONUNBUFFERED=1
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        libpq5 \
-        libsodium23 \
-        libjpeg62-turbo \
-        zlib1g \
-    && rm -rf /var/lib/apt/lists/*
-
-COPY --from=builder /install /usr/local
-COPY . .
-
-RUN chmod +x entrypoint.sh
-
-ENTRYPOINT ["./entrypoint.sh"]
+CMD ["python", "main.py"]

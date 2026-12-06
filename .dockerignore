@@ -1,4 +1,8 @@
-.venv/
-.env
-.git/
-__pycache__/
+.git
+.venv
+.env*
+tests
+**/__pycache__
+.pytest_cache
+*.egg-info
+build
