@@ -55,6 +55,19 @@ jobs:
         aws ssm put-parameter --name "/whymighta/api/weather/key" --value "${{ secrets.WEATHER_API_KEY }}" --type "SecureString" --overwrite
         aws ssm put-parameter --name "/whymighta/discord/token" --value "${{ secrets.DISCORD_TOKEN }}" --type "SecureString" --overwrite
         aws ssm put-parameter --name "/whymighta/api/minecraft/url" --value "${{ vars.MINECRAFT_API_URL }}" --type "String" --overwrite
+
+        aws ssm put-parameter --name "/whymighta-bot/db/username" --value "${{ secrets.DB_USERNAME }}" --type "String" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/db/password" --value "${{ secrets.DB_PASSWORD }}" --type "SecureString" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/db/host" --value "${{ secrets.DB_HOST }}" --type "String" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/db/port" --value "${{ secrets.DB_PORT }}" --type "String" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/db/database" --value "${{ secrets.DB_DATABASE }}" --type "String" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/api/openai/key" --value "${{ secrets.OPENAI_API_KEY }}" --type "SecureString" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/api/anthropic/key" --value "${{ secrets.ANTHROPIC_API_KEY }}" --type "SecureString" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/llm/openai/model" --value "${{ vars.OPENAI_MODEL }}" --type "String" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/llm/anthropic/model" --value "${{ vars.ANTHROPIC_MODEL }}" --type "String" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/api/weather/key" --value "${{ secrets.WEATHER_API_KEY }}" --type "SecureString" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/discord/token" --value "${{ secrets.DISCORD_TOKEN }}" --type "SecureString" --overwrite
+        aws ssm put-parameter --name "/whymighta-bot/api/minecraft/url" --value "${{ vars.MINECRAFT_API_URL }}" --type "String" --overwrite
         
     - name: Log in to GHCR
       uses: docker/login-action@v4
