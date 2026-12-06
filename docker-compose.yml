@@ -1,4 +1,4 @@
-name: whymighta-dev
+name: whymighta-bot
 
 services:
   whymighta-bot:
