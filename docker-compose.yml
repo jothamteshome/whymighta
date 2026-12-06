@@ -1,8 +1,8 @@
 name: whymighta-dev
 
 services:
-  whymighta:
-    container_name: whymighta
+  whymighta-bot:
+    container_name: whymighta-bot
     build: .
     restart: unless-stopped
     networks:

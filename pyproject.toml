@@ -1,6 +1,6 @@
 [project]
-name = "whymighta"
-version = "0.1.1"
+name = "whymighta-bot"
+version = "0.2.0"
 requires-python = ">=3.13"
 dependencies = [
     "aiofiles==25.1.0",
